@@ -1,0 +1,20 @@
+Sub SetTableMargins()
+    On Error Resume Next
+    Dim tbl As Table
+    Dim cmToPoints As Single
+    
+    ' 将0.13厘米转换为磅（1厘米≈28.35磅）
+    cmToPoints = CentimetersToPoints(0.13)
+    
+    ' 遍历文档中的所有表格
+    For Each tbl In ActiveDocument.Tables
+        With tbl
+            ' 设置所有单元格的上边距
+            .TopPadding = cmToPoints
+            ' 设置所有单元格的下边距
+            .BottomPadding = cmToPoints
+        End With
+    Next tbl
+    
+    MsgBox "已完成！共处理 " & ActiveDocument.Tables.Count & " 个表格。", vbInformation
+End Sub

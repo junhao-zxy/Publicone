@@ -1,0 +1,41 @@
+Sub FormatCrossReferences()
+    ' 声明变量
+    Dim oDoc As Document
+    Dim oField As Field
+    Dim oRange As Range
+    Dim sCode As String
+    
+    ' 设置当前文档
+    Set oDoc = ActiveDocument
+    
+    ' 显示处理进度
+    StatusBar = "正在处理交叉引用..."
+    
+    ' 遍历文档中的所有域
+    For Each oField In oDoc.Fields
+        ' 获取域代码
+        Set oRange = oField.Code
+        sCode = Trim(oRange.Text)
+        
+        ' 检查是否为交叉引用域（REF 或 PAGEREF）
+        If UCase(Left(sCode, 3)) = "REF" Or UCase(Left(sCode, 7)) = "PAGEREF" Then
+            ' 设置结果区域的格式
+            With oField.Result
+                ' 设置字体格式
+                .Font.Name = "Times New Roman"    ' 西文字体
+                .Font.NameFarEast = "宋体"        ' 中文字体
+                .Font.Size = 10.5                 ' 字号10.5磅
+                .Font.Bold = True
+                .Font.Color = RGB(0, 0, 255)      ' 蓝色
+            End With
+        End If
+    Next oField
+    
+    ' 清除状态栏
+    StatusBar = ""
+    
+    ' 显示完成消息
+    MsgBox "已完成所有交叉引用的格式设置！" & vbCrLf & _
+           "共处理 " & oDoc.Fields.Count & " 个域对象", _
+           vbInformation, "操作完成"
+End Sub
